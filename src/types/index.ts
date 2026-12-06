@@ -105,6 +105,16 @@ export interface Project {
   totalUnits: number
 }
 
+export interface CategoryTile {
+  id: string
+  title: string
+  description: string
+  count: number
+  /** Query string que se agrega a /proyectos, por ejemplo "?estado=preventa". */
+  query?: string
+  image: ImageAsset
+}
+
 export interface Modality {
   id: ModalityId
   name: string

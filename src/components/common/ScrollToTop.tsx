@@ -2,14 +2,24 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
 /**
- * Devuelve el scroll al inicio cada vez que cambia la ruta o sus query params.
+ * Devuelve el scroll al inicio al cambiar de ruta y respeta los enlaces
+ * internos con hash (por ejemplo /contacto#formulario).
  */
 export default function ScrollToTop() {
-  const { pathname, search } = useLocation()
+  const { pathname, search, hash } = useLocation()
 
   useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1))
+
+      if (target) {
+        target.scrollIntoView({ behavior: 'instant', block: 'start' })
+        return
+      }
+    }
+
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-  }, [pathname, search])
+  }, [pathname, search, hash])
 
   return null
 }
