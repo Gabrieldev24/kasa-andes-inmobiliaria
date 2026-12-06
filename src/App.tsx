@@ -1,0 +1,16 @@
+import { useLocation } from 'react-router-dom'
+import ScrollToTop from '@/components/common/ScrollToTop'
+import Navbar from '@/components/layout/Navbar'
+import AppRouter from '@/router/AppRouter'
+
+export default function App() {
+  const { pathname, search } = useLocation()
+
+  return (
+    <div className="min-h-svh bg-crema text-carbon">
+      <ScrollToTop />
+      <Navbar key={`${pathname}${search}`} />
+      <AppRouter />
+    </div>
+  )
+}
