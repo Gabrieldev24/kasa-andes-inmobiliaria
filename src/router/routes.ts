@@ -17,6 +17,10 @@ export type RoutePath = (typeof ROUTES)[RouteKey]
 
 export const NAV_LINKS: NavLink[] = [
   {
+    label: 'Inicio',
+    href: ROUTES.HOME,
+  },
+  {
     label: 'Proyectos',
     href: ROUTES.PROYECTOS,
     children: [

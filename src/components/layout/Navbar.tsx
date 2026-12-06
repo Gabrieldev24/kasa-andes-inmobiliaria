@@ -24,7 +24,6 @@ export default function Navbar() {
     document.addEventListener('mousedown', handleClickOutside)
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [openMenu])
-
   return (
     <header className="sticky top-0 z-50 border-b border-carbon/10 bg-crema/90 backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
@@ -47,7 +46,7 @@ export default function Navbar() {
           className="hidden items-center gap-1 lg:flex"
         >
           {NAV_LINKS.map((link) => {
-            const isSectionActive = pathname.startsWith(link.href)
+            const isSectionActive = link.href === ROUTES.HOME ? pathname === ROUTES.HOME : pathname.startsWith(link.href)
 
             return (
               <div key={link.label} className="relative">
