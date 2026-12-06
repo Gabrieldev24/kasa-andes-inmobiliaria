@@ -1,16 +1,39 @@
-# React + Vite
+# KasaAndes
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Demo inmobiliaria editorial para **KasaAndes**, constructora e inmobiliaria con base en Lima. El sitio presenta proyectos residenciales y de inversión, modalidades de compra, información de la empresa y canales de contacto.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 + TypeScript estricto
+- Vite
+- Tailwind CSS v4
+- React Router
+- React Helmet Async
+- Lucide React
+- Motion
 
-## React Compiler
+## Scripts
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+npm run build
+npm run typecheck
+npm run lint
+npm run preview
+```
 
-## Expanding the ESLint configuration
+## Estructura
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+src/
+  components/   Componentes comunes, de layout, proyectos y contacto
+  data/         Data mock tipada de KasaAndes
+  layouts/      Layout principal con Outlet y footer
+  pages/        Vistas del sitio
+  router/       Rutas centralizadas y AppRouter
+  types/        Tipos de dominio
+  utils/        Formateadores de precio y área
+```
+
+Las rutas se centralizan en `src/router/routes.ts` y la data mock vive en `src/data/inmobiliariaData.ts`.
