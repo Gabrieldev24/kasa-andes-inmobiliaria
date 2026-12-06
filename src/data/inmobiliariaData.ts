@@ -1,4 +1,6 @@
 import type {
+  BudgetRange,
+  CategoryTile,
   CompanyInfo,
   CompanyValue,
   ContactChannel,
@@ -97,7 +99,7 @@ export const COMPANY: CompanyInfo = {
   values: COMPANY_VALUES,
   phone: '+51 1 640 5280',
   whatsapp: '+51 987 654 321',
-  email: 'hola@kasaandes.pe',
+  email: 'soporte@kasaandes.pe',
   address: 'Av. La Encalada 1388, Of. 802, Santiago de Surco, Lima',
   schedule: 'Lunes a viernes de 9:00 a 18:30 · Sábados de 9:00 a 13:00',
   socials: SOCIAL_LINKS,
@@ -583,6 +585,62 @@ export const PROJECT_CATEGORY_LABELS: Record<ProjectCategory, string> = {
   mixto: 'Usos mixtos',
 }
 
+export const HOME_CATEGORIES: CategoryTile[] = [
+  {
+    id: 'departamentos',
+    title: 'Departamentos',
+    description: 'Todos nuestros proyectos activos en Lima.',
+    count: PROJECTS.length,
+    image: PROJECTS[0].image,
+  },
+  {
+    id: 'preventa',
+    title: 'En preventa',
+    description: 'El mejor precio por m², antes de que la obra avance.',
+    count: PROJECTS.filter((project) => project.status === 'preventa').length,
+    query: '?estado=preventa',
+    image: PROJECTS[2].image,
+  },
+  {
+    id: 'entrega-inmediata',
+    title: 'Entrega inmediata',
+    description: 'Llaves en mano y visitas al departamento terminado.',
+    count: PROJECTS.filter((project) =>
+      project.modalities.includes('entrega-inmediata'),
+    ).length,
+    query: '?estado=entrega-inmediata',
+    image: PROJECTS[1].image,
+  },
+  {
+    id: 'inversion',
+    title: 'Inversión',
+    description: 'Rentabilidad, plusvalía y gestión de alquiler.',
+    count: PROJECTS.filter((project) =>
+      project.modalities.includes('inversion'),
+    ).length,
+    query: '?modalidad=inversion',
+    image: PROJECTS[3].image,
+  },
+  {
+    id: 'alquiler',
+    title: 'Alquiler',
+    description: 'Contratos flexibles con administración incluida.',
+    count: PROJECTS.filter((project) =>
+      project.modalities.includes('alquiler'),
+    ).length,
+    query: '?modalidad=alquiler',
+    image: PROJECTS[5].image,
+  },
+  {
+    id: 'oficinas',
+    title: 'Oficinas & lofts',
+    description: 'Espacios para trabajar cerca, vivir mejor e invertir.',
+    count: PROJECTS.filter((project) => project.category === 'comercial').length,
+    query: '?categoria=comercial',
+    image: PROJECTS[3].image,
+  },
+]
+
 /* -------------------------------------------------------------------------- */
 /*                                Modalidades                                 */
 /* -------------------------------------------------------------------------- */
@@ -887,7 +945,7 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
     id: 'correo',
     label: 'Correo',
     value: COMPANY.email,
-    href: 'mailto:hola@kasaandes.pe',
+    href: 'mailto:soporte@kasaandes.pe',
     description: 'Para consultas, documentación y coordinación de visitas.',
     icon: 'Mail',
     accent: 'terracota',
@@ -925,6 +983,35 @@ export const OFFICES: Office[] = [
     hours: 'Lunes a sábado de 10:00 a 19:00 · Domingos con cita previa',
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Av.+Jos%C3%A9+Larco+345,+Miraflores,+Lima',
+  },
+]
+
+export const SEARCH_BUDGETS: BudgetRange[] = [
+  {
+    id: 'hasta-150',
+    label: 'Hasta US$ 150,000',
+    currency: 'USD',
+    max: 150000,
+  },
+  {
+    id: '150-250',
+    label: 'US$ 150,000 – 250,000',
+    currency: 'USD',
+    min: 150000,
+    max: 250000,
+  },
+  {
+    id: '250-400',
+    label: 'US$ 250,000 – 400,000',
+    currency: 'USD',
+    min: 250000,
+    max: 400000,
+  },
+  {
+    id: 'mas-400',
+    label: 'Más de US$ 400,000',
+    currency: 'USD',
+    min: 400000,
   },
 ]
 
